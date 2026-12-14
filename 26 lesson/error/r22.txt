@@ -1,0 +1,147 @@
+R22#sh runn
+Building configuration...
+
+Current configuration : 1686 bytes
+!
+! Last configuration change at 07:10:00 UTC Mon Dec 14 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R22
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ ip address 10.0.0.66 255.255.255.248
+ ipv6 address 2001:DB8:A::1/127
+ ipv6 enable
+!
+interface Ethernet0/1
+ ip address 10.0.0.81 255.255.255.248
+!
+interface Ethernet0/2
+ ip address 10.0.0.89 255.255.255.248
+!
+interface Ethernet0/3
+ no ip address
+ shutdown
+!
+interface Ethernet1/0
+ no ip address
+ shutdown
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+!
+router bgp 65022
+ bgp router-id 22.22.22.22
+ bgp log-neighbor-changes
+ neighbor 10.0.0.82 remote-as 65021
+ neighbor 10.0.0.90 remote-as 520
+ neighbor 2001:DB8:A:: remote-as 65029
+ !
+ address-family ipv4
+  network 10.0.0.64 mask 255.255.255.248
+  neighbor 10.0.0.82 activate
+  neighbor 10.0.0.90 activate
+  no neighbor 2001:DB8:A:: activate
+ exit-address-family
+ !
+ address-family ipv6
+  neighbor 2001:DB8:A:: activate
+ exit-address-family
+!
+ip forward-protocol nd
+!
+ip as-path access-list 1 permit ^$
+!
+no ip http server
+no ip http secure-server
+ip route 0.0.0.0 0.0.0.0 10.0.0.90
+!
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+

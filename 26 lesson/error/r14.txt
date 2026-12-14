@@ -1,0 +1,172 @@
+R14(config-router)#do sh runn
+Building configuration...
+
+Current configuration : 2349 bytes
+!
+! Last configuration change at 12:24:32 UTC Fri Dec 11 2026
+!
+version 15.4
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R14
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+
+
+!
+!
+!
+!
+ip cef
+ipv6 unicast-routing
+ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+!
+!
+!
+!
+redundancy
+!
+!
+track 1 ip sla 1 reachability
+ delay down 90 up 90
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Ethernet0/0
+ ip address 10.0.0.18 255.255.255.248
+!
+interface Ethernet0/1
+ ip address 10.0.0.42 255.255.255.248
+!
+interface Ethernet0/2
+ ip address 10.0.0.65 255.255.255.248
+ ip ospf 56 area 0
+ ipv6 address 2001:DB8:A::/127
+ ipv6 enable
+!
+interface Ethernet0/3
+ ip address 10.0.0.49 255.255.255.248
+ ip ospf 56 area 101
+!
+interface Ethernet1/0
+ ip address 10.0.0.249 255.255.255.248
+!
+interface Ethernet1/1
+ no ip address
+ shutdown
+!
+interface Ethernet1/2
+ no ip address
+ shutdown
+!
+interface Ethernet1/3
+ no ip address
+ shutdown
+!
+router ospf 56
+ router-id 14.14.14.14
+ area 101 stub no-summary
+ redistribute static metric 30 metric-type 1 subnets
+ default-information originate
+!
+router bgp 65029
+ bgp router-id 14.14.14.14
+ bgp log-neighbor-changes
+ neighbor 10.0.0.250 remote-as 65029
+ neighbor 2001:DB8:A::1 remote-as 65022
+ !
+ address-family ipv4
+  redistribute connected
+  redistribute ospf 56
+  neighbor 10.0.0.250 activate
+  no neighbor 2001:DB8:A::1 activate
+ exit-address-family
+ !
+ address-family ipv6
+  neighbor 2001:DB8:A::1 activate
+  neighbor 2001:DB8:A::1 next-hop-self
+  neighbor 2001:DB8:A::1 route-map SET-NH out
+ exit-address-family
+!
+ip forward-protocol nd
+!
+ip as-path access-list 1 permit ^$
+!
+no ip http server
+no ip http secure-server
+!
+!
+ip prefix-list ALL-4 seq 10 permit 0.0.0.0/0 le 32
+ip sla 1
+ icmp-echo 10.0.0.66 source-ip 10.0.0.65
+ip sla schedule 1 life forever start-time now
+!
+!
+ipv6 prefix-list ALL-6 seq 10 permit ::/0 le 128
+route-map SET-NH permit 10
+ match ip address prefix-list ALL-4
+ set ipv6 next-hop 2001:DB8:A::
+!
+route-map SET-NH permit 20
+ match ipv6 address prefix-list ALL-6
+ set ipv6 next-hop 2001:DB8:A::
+!
+!
+!
+control-plane
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+!
+end
+
+R14(config-router)#
