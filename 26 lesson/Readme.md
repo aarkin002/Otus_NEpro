@@ -37,13 +37,13 @@
 
 #### СПБ - Триада
 
-<img src="/26 lesson/img/6.png" alt="Alt text"/
+<img src="/26 lesson/img/6.png" alt="Alt text"/>
 
 #### Пинг с Москвы в Питер
 
-<img src="/26 lesson/img/7.png" alt="Alt text"/
+<img src="/26 lesson/img/7.png" alt="Alt text"/>
 
 #### Маршруты с Ламаса (как с центра для наглядности)
 
-<img src="/26 lesson/img/8.png" alt="Alt text"/
+<img src="/26 lesson/img/8.png" alt="Alt text"/>
 
